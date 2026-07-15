@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шақыру — Альтаир · қырқынан шығару рәсімі</title>
-<meta name="description" content="Альтаирдың қырқынан шығару рәсіміне шақыру — 1 шілде, Батан ауылы">
+<meta name="description" content="Альтаирдың қырқынан шығару рәсіміне шақыру — 1 тамыз, Батан ауылы">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -428,8 +428,8 @@
     <div class="photo-wrap reveal">
       <div class="photo-frame">
         <div class="image-slot" id="photoSlot">
-          <img id="photoImg" alt="Альтаирдың суреті" hidden>
-          <div class="slot-hint" id="slotHint">
+          <img id="photoImg" src="photo.jpg?v=1" alt="Альтаир">
+          <div class="slot-hint" id="slotHint" hidden>
             <svg class="ph-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
             <span>Альтаир</span>
           </div>
@@ -545,7 +545,9 @@
   var img = document.getElementById('photoImg');
   var hint = document.getElementById('slotHint');
   var input = document.getElementById('photoInput');
-  function showPhoto(url) { img.src = url; img.hidden = false; hint.style.display = 'none'; }
+  function showPhoto(url) { img.src = url; img.hidden = false; if (hint) hint.hidden = true; }
+  function showHint() { img.hidden = true; if (hint) hint.hidden = false; }
+  img.addEventListener('error', function () { showHint(); });
   function setPhoto(file) {
     if (!file || file.type.indexOf('image/') !== 0) return;
     var reader = new FileReader();
